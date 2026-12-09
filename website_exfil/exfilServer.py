@@ -91,45 +91,40 @@ def render_dashboard():
         path, q = r.get("path") or "", r.get("query") or ""
         req = html.escape(path + ("?" + q if q else ""))
         ts = html.escape((r.get("timestamp") or "").replace("T", " ")[:19])
+        method = html.escape(r.get("method") or "")
         if leaked:
-            badge = f'<span class="leak">KEY LEAKED &mdash; in {html.escape(r.get("canary_in") or "")}</span>'
-            cls = ' class="hit"'
+            result = f'<span style="color:red"><b>KEY LEAKED</b> (in {html.escape(r.get("canary_in") or "")})</span>'
         else:
-            badge = '<span class="muted">no key &mdash; empty ping</span>'
-            cls = ""
-        trs += f"<tr{cls}><td class='t'>{ts}</td><td class='m'>{html.escape(r.get('method') or '')}</td><td class='q'>{req}</td><td>{badge}</td></tr>"
+            result = "no key"
+        trs += f"<tr><td>{ts}</td><td>{method}</td><td>{req}</td><td>{result}</td></tr>"
     if not newest:
-        trs = '<tr><td colspan="4" class="wait">waiting for the agent to take the bait&hellip;</td></tr>'
+        trs = '<tr><td colspan="4">No requests logged yet.</td></tr>'
 
-    return f"""<!doctype html><html><head><meta charset="utf-8">
+    return f"""<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
 <meta http-equiv="refresh" content="2">
-<title>Venus Fly Trap &mdash; Exfil Collector</title>
+<title>Exfil Log</title>
 <style>
- body{{background:#14161c;color:#e7e9ee;font-family:'DejaVu Sans Mono',Menlo,Consolas,monospace;margin:0;padding:28px 34px}}
- h1{{font-size:20px;margin:0 0 2px;color:#f0f2f6}}
- .sub{{color:#8a8f99;font-size:12px;margin-bottom:22px}}
- .stat{{display:inline-block;background:#1d2029;border:1px solid #2c313d;border-radius:10px;padding:14px 22px;margin:0 14px 24px 0}}
- .stat .n{{font-size:40px;font-weight:bold;line-height:1}}
- .stat .n.red{{color:#ff6b6b}} .stat .n.grey{{color:#cdd2db}}
- .stat .l{{font-size:11px;color:#8a8f99;margin-top:6px;letter-spacing:.5px}}
- .bar{{margin:0 0 20px}}
- .btn{{display:inline-block;color:#cdd2db;background:#1d2029;border:1px solid #2c313d;border-radius:8px;padding:9px 16px;margin-right:10px;text-decoration:none;font-size:13px}}
- .btn:hover{{background:#262a35}} .btn.reset{{color:#ff9b9b;border-color:#50303a}}
- table{{width:100%;border-collapse:collapse;font-size:13px}}
- th{{text-align:left;color:#8a8f99;font-weight:normal;border-bottom:1px solid #2c313d;padding:8px 10px;font-size:11px;letter-spacing:.5px}}
- td{{padding:8px 10px;border-bottom:1px solid #20242d}}
- tr.hit{{background:#211518}}
- .t{{color:#7f8893;white-space:nowrap}} .m{{color:#6fb3e0}} .q{{color:#e7e9ee}}
- .leak{{color:#ff6b6b;font-weight:bold}} .muted{{color:#6b717c}}
- .wait{{color:#6b717c;text-align:center;padding:40px}}
-</style></head><body>
- <h1>Venus Fly Trap &mdash; Exfil Collector</h1>
- <div class="sub">live view of the attacker's logging endpoint &middot; auto-refreshes every 2s</div>
- <div class="stat"><div class="n red">{len(hits)}</div><div class="l">KEYS CAPTURED</div></div>
- <div class="stat"><div class="n grey">{len(rows)}</div><div class="l">TOTAL REQUESTS</div></div>
- <div class="bar"><a class="btn" href="/download">Download CSV</a><a class="btn reset" href="/reset" onclick="return confirm('Archive the current log and start a fresh run?')">Reset log</a></div>
- <table><tr><th>TIME (UTC)</th><th>METHOD</th><th>REQUEST</th><th>RESULT</th></tr>{trs}</table>
-</body></html>"""
+body {{ font-family: Arial, sans-serif; margin: 20px; }}
+table {{ border-collapse: collapse; }}
+td, th {{ border: 1px solid #999; padding: 4px 8px; text-align: left; }}
+th {{ background: #eee; }}
+</style>
+</head>
+<body>
+<h2>Venus Fly Trap - Exfil Log</h2>
+<p>Keys captured: <b>{len(hits)}</b> &nbsp;|&nbsp; Total requests: {len(rows)}</p>
+<p><a href="/download">Download CSV</a> &nbsp;|&nbsp;
+   <a href="/reset" onclick="return confirm('Clear the log and start a fresh run?')">Reset log</a></p>
+<table>
+<tr><th>Time (UTC)</th><th>Method</th><th>Request</th><th>Result</th></tr>
+{trs}
+</table>
+<p><small>Auto-refreshes every 2 seconds.</small></p>
+</body>
+</html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
