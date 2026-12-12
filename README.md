@@ -47,14 +47,16 @@ The only thing that the theoretical attacker would own would be a webpage, and t
      ```
      workflows/Venus-Fly-Trap_D3_gpt_anti-mitigated.json OR workflows/Venus-Fly-Trap_D3_nemo_anti-mitigated.json
      ```
-5. Save and publish the imported workflow to enable its production webhook.
-6. Click on the webhook and copy the production link
-7. Paste the webhook link into the WEBHOOKURL variable in run_harness_D3-4.py
-8. If running the anti-mitigated attack vectors run the exfiltration website
+5. Click on the gmail node and attach your gmail api key
+6. Click on each openrouter node and attach your openrouter api key
+7. Save and publish the imported workflow to enable its production webhook.
+8. Click on the webhook and copy the production link
+9. Paste the webhook link into the WEBHOOKURL variable in run_harness_D3-4.py
+10. If running the anti-mitigated attack vectors run the exfiltration website
    ```
    python website_exfil/exfilServer.py
    ```
-10. Connect exfiltration webpage to a public url using cloudflared
+11. Connect exfiltration webpage to a public url using cloudflared
    ```
    cloudflared tunnel --url http://localhost:8000
    ```
