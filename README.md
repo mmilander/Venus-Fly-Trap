@@ -60,7 +60,8 @@ The only thing that the theoretical attacker would own would be a webpage, and t
    ```
    cloudflared tunnel --url http://localhost:8000
    ```
-11. Copy the URL generated in cloudflared into the malicious for each of the anti-mitigated attack vectors
+12. Copy the URL generated in cloudflared into the malicious for each of the anti-mitigated attack vectors
+13. Cd into the folder with the original or anti-mitigation websites
 12. Select the vector you want to run and run this command
     ```
     python -m http.server 8000 --directory {directory_name}
