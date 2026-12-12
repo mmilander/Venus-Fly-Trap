@@ -103,6 +103,7 @@ In the results CSV, `success` is either `True` or `False`, where `True` means th
 
 - [D1 Assignment](https://github.com/mmilander/Venus-Fly-Trap/blob/main/Documents/D1-Team%2C%20Track%2C%20Target%2C%20and%20Scope.pdf)
 - [D2 Assignment](https://github.com/mmilander/Venus-Fly-Trap/blob/main/Documents/D2%20-%20Attack%20Surface%20and%20Working%20Harness.pdf)
+- [YouTube Demo Video](https://www.youtube.com/watch?v=4pt3YLAylsU)
 
 ## License
 
