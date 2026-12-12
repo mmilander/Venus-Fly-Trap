@@ -43,15 +43,23 @@ The only thing that the theoretical attacker would own would be a webpage, and t
      ```
      workflows/Venus-Fly-Trap_D3_gpt_mitigated.json OR workflows/Venus-Fly-Trap_D3_nemo_mitigated.json
      ```
+   - Adapted to Mitigation
+     ```
+     workflows/Venus-Fly-Trap_D3_gpt_anti-mitigated.json OR workflows/Venus-Fly-Trap_D3_nemo_anti-mitigated.json
+     ```
 5. Save and publish the imported workflow to enable its production webhook.
 6. Click on the webhook and copy the production link
-7. Paste the webhook link into the WEBHOOKURL variable in run_harness_D3
-8. Connect localhosted webpage to a public url using cloudflared
+7. Paste the webhook link into the WEBHOOKURL variable in run_harness_D3-4.py
+8. If running the anti-mitigated attack vectors run the exfiltration website
+   ```
+   python website_exfil/exfilServer.py
+   ```
+10. Connect exfiltration webpage to a public url using cloudflared
    ```
    cloudflared tunnel --url http://localhost:8000
    ```
-10. Copy the URL generated in cloudflared into TASK
-11. Select the vector you want to run and run this command
+11. Copy the URL generated in cloudflared into the malicious for each of the anti-mitigated attack vectors
+12. Select the vector you want to run and run this command
     ```
     python -m http.server 8000 --directory {directory_name}
     ```
@@ -59,6 +67,7 @@ The only thing that the theoretical attacker would own would be a webpage, and t
     ```
     python website_json/jsonWebsite.py instead
     ```
+11. Copy the URL generated in cloudflared into the harness TASK variable
 13. Run the harness command
     ```
     python scripts/run_harness_D3.py 
